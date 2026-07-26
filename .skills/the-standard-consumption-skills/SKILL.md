@@ -1,6 +1,6 @@
 ---
 name: The Standard Consumption Skills
-description: How an agent consumes skills. The protocol for reading and acting on any skill: the Gate that admits (relevance, trust, context economy, model compatibility, collision resolution), the Brain that reasons and proposes but never commits, the Judge that evaluates the whole outcome and permits, reiterates, or halts, and the closed loop that binds them. This is the constitution for consumption, subordinate only to the ethical skill.
+description: How an agent consumes skills. The protocol for reading and acting on any skill, the Gate that admits (relevance, trust, context economy, model compatibility, collision resolution), the Brain that reasons and proposes but never commits, the Judge that evaluates the whole outcome and permits, reiterates, or halts, and the closed loop that binds them. This is the constitution for consumption, subordinate only to the ethical skill.
 the standard version: v2.13.0
 skill version: v0.1.0.0
 ---
