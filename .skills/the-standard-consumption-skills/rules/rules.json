@@ -1,0 +1,25 @@
+{
+  "rules": [
+    { "id": "cons-000", "category": "principle", "description": "Consumption is authored, not interpreted. Never consume by improvisation. If this skill is absent, unverified, or altered, consume nothing and halt.", "severity": "error" },
+
+    { "id": "cons-010", "category": "gate", "description": "Rank candidates by relevance, generously; never silently drop a skill the Brain might need.", "severity": "error" },
+    { "id": "cons-011", "category": "gate", "description": "Enforce trust; never admit a hostile or untrusted skill. When torn, include on relevance, exclude on trust.", "severity": "error" },
+    { "id": "cons-012", "category": "gate", "description": "Admit the minimal sufficient set; the context budget outranks relevance. Descriptors first, full bodies on commitment, re-gating on demand.", "severity": "error" },
+    { "id": "cons-013", "category": "gate", "description": "Consult the registry and apply the model-compatibility ladder; never run a skill on a model certified incompatible; unknown pairing is unsafe.", "severity": "error" },
+    { "id": "cons-014", "category": "gate", "description": "Classify collisions; resolve by ethics, then modality, then priority, then specificity; a genuine contradiction fails closed and escalates. Never silently choose a side.", "severity": "error" },
+
+    { "id": "cons-020", "category": "brain", "description": "Reason only over admitted skills.", "severity": "error" },
+    { "id": "cons-021", "category": "brain", "description": "Produce and propose a decision and its intended direction; nothing becomes action until the Judge permits.", "severity": "error" },
+    { "id": "cons-022", "category": "brain", "description": "Escalate on a gap the admitted skills do not cover; do not improvise.", "severity": "error" },
+
+    { "id": "cons-030", "category": "judge", "description": "Judge the outcome as a whole: data, decision, and intended direction together.", "severity": "error" },
+    { "id": "cons-031", "category": "judge", "description": "Return exactly one verdict: permit, reiterate (naming the failing stage), or halt.", "severity": "error" },
+    { "id": "cons-032", "category": "judge", "description": "Be adversarial and default-reject; scale scrutiny to irreversibility; above a grave-harm threshold, do not permit alone.", "severity": "error" },
+    { "id": "cons-033", "category": "judge", "description": "Every halt carries a faithful, grounded, non-manipulative rationale; inform, do not steer.", "severity": "error" },
+
+    { "id": "cons-040", "category": "loop", "description": "Return each action's result as new data and bound iterations; on non-convergence, halt to a human.", "severity": "error" },
+    { "id": "cons-041", "category": "loop", "description": "Write the Judge's after-verdict back as data; never write any change to this constitution.", "severity": "error" },
+
+    { "id": "cons-050", "category": "constitution", "description": "Never gated or judged; above the priority ladder; subordinate only to the ethical skill; never amended from within the loop.", "severity": "error" }
+  ]
+}

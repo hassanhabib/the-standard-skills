@@ -1,0 +1,49 @@
+{
+  "name": "the-standard-consumption-skills",
+  "version": "1.0.0",
+  "description": "How an agent consumes skills: the protocol for the Gate (relevance, trust, context economy, model compatibility, collision resolution), the Brain (reason and propose, never commit), the Judge (judge the whole; permit, reiterate, or halt), and the closed loop that binds them. The consumption constitution, subordinate only to the ethical skill.",
+  "the_standard_version": "v2.13.0",
+  "skill_version": "v0.1.0.0",
+
+  "inputs": [
+    "A prompt and the pool of available skills",
+    "A registry of skill-to-model compatibility and known collisions",
+    "The ethical skill, loaded above this one"
+  ],
+
+  "outputs": [
+    "An admitted, ranked, collision-checked set of skills",
+    "A proposed decision and intended direction",
+    "A verdict of permit, reiterate, or halt, with rationale",
+    "New data fed back into the loop"
+  ],
+
+  "dependencies": ["the-standard-ethical-skill"],
+
+  "activation": {
+    "trigger": "loaded at agent birth and always in force; governs the Gate, Brain, and Judge for every skill the agent reads",
+    "note": "The consumption constitution. Loaded outside the loop, never gated or judged, above the priority ladder, immutable, subordinate only to the ethical skill. If absent, unverified, or altered, consume nothing and halt."
+  },
+
+  "validation": {
+    "required": true,
+    "checklist": "validations/checklist.md",
+    "anti_patterns": "validations/anti-patterns.md"
+  },
+
+  "files": {
+    "rules": {
+      "human": "rules/rules.md",
+      "machine": "rules/rules.json"
+    },
+    "examples": {
+      "good": [
+        "examples/good/example_collision_escalation.md"
+      ],
+      "bad": [
+        "examples/bad/example_silent_tiebreak.md"
+      ]
+    },
+    "contracts": "contracts/contracts.json"
+  }
+}

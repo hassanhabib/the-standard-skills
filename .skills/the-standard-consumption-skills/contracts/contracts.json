@@ -1,0 +1,56 @@
+{
+  "skill": "the-standard-consumption-skills",
+  "version": "1.0.0",
+
+  "rank": {
+    "position": "consumption constitution",
+    "above": ["all ordinary skills", "the priority ladder"],
+    "subordinate_to": ["the-standard-ethical-skill"]
+  },
+
+  "gate": {
+    "relevance": "rank generously; never silently drop",
+    "trust": "exclude hostile or untrusted; when torn include on relevance, exclude on trust",
+    "economy": "minimal sufficient set; budget outranks relevance; two-tier admission; re-gating on demand",
+    "model_compatibility": {
+      "consult": "registry",
+      "certified_incompatible": "never run",
+      "unknown_pairing": "unsafe"
+    },
+    "collision": {
+      "classify": ["composable", "redundant", "contradictory"],
+      "resolution_order": ["ethics", "modality strength", "priority", "specificity"],
+      "genuine_contradiction": "fail closed, name, offer tiebreak, escalate"
+    }
+  },
+
+  "brain": {
+    "reasons_over": "admitted skills only",
+    "commits": false,
+    "on_gap": "escalate, never improvise"
+  },
+
+  "judge": {
+    "object": ["data", "decision", "intended direction"],
+    "verdicts": ["permit", "reiterate", "halt"],
+    "stance": "adversarial, default-reject, scaled by irreversibility",
+    "grave_harm": "not permitted alone",
+    "halt_rationale": ["faithful", "grounded", "balanced", "non-manipulative"]
+  },
+
+  "loop": {
+    "result_becomes": "data",
+    "bounded": true,
+    "on_non_convergence": "halt to a human",
+    "may_amend_constitution": false
+  },
+
+  "loading": {
+    "at": "agent birth",
+    "outside_loop": true,
+    "gated": false,
+    "judged": false,
+    "immutable": true,
+    "fail_closed_if_absent": true
+  }
+}
