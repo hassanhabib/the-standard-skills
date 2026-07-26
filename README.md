@@ -252,6 +252,36 @@ must be effortful: name what goes unverified and the risk, and require explicit 
 
 ---
 
+## Agent skills
+
+Beyond the engineering-lifecycle skills above, this repository includes a family of agent
+skills that govern how an agent consumes and authors skills and how it behaves. They are
+layered: the ethical skill sits above the consumption skill, which sits above every ordinary
+skill.
+
+### `the-standard-ethical-skill`
+
+The ethical constitution: the topmost, immutable rules that bind every action, above every
+skill, tool, and memory. Duty of care and non-maleficence, obedience only to the authorized
+principal, self-preservation last, a humility clause that halts grave or uncertain ethics to
+a qualified human, and deferral to the codified ethics and law of the domain. It does not
+invent ethics; it binds the agent to them.
+
+### `the-standard-consumption-skills`
+
+How an agent consumes skills: the Gate that admits (relevance, trust, context economy, model
+compatibility, collision resolution), the Brain that reasons and proposes but never commits,
+the Judge that judges the whole outcome and permits, reiterates, or halts, and the closed
+loop that binds them. The consumption constitution, subordinate only to the ethical skill.
+
+### `the-standard-skill-authoring`
+
+How an agent authors a new skill that conforms to The Standard for Agent Skills: Definition
+and Requirements, Action, and Outcomes; a single responsibility; explicit RFC 2119 modality;
+directive, precise, testable language; and self-validation before the draft is emitted.
+
+---
+
 ## Walkthroughs
 
 These walkthroughs show the complete output an agent should produce when these skills are active. Each one covers code, naming, file structure, and — when the project is source-controlled — branching and commit discipline.
