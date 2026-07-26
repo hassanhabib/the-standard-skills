@@ -1,0 +1,41 @@
+{
+  "skill": "the-standard-skill-authoring",
+  "version": "1.0.0",
+
+  "required_structure": ["Definition and Requirements", "Action", "Outcomes"],
+
+  "structure": {
+    "definition_and_requirements": "why it exists, what it is, what it presupposes",
+    "action": "imperative, second-person, precise, testable steps",
+    "outcomes": "measurable, observable facts of success"
+  },
+
+  "scope": {
+    "responsibility": "single, bounded",
+    "god_skill": "rejected"
+  },
+
+  "modality": {
+    "keywords": ["MUST", "SHOULD", "MAY", "SHOULD NOT", "MUST NOT"],
+    "unlabeled_rule": "rejected"
+  },
+
+  "supremacy": {
+    "may_conflict_with_ethical_skill": false,
+    "harmful_rule": "void"
+  },
+
+  "language": {
+    "voice": "directive, not descriptive",
+    "persuasion": "banned",
+    "rationale": "minimal, enabling only",
+    "terms": "one name per concept",
+    "clarity_test": "convergent behavior across agents"
+  },
+
+  "self_validation": {
+    "before_emit": "run validations/checklist.md; all rows PASS",
+    "output_status": "draft pending review",
+    "high_stakes": "domain-qualified review required before use"
+  }
+}

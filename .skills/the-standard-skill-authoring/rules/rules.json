@@ -1,0 +1,22 @@
+{
+  "rules": [
+    { "id": "auth-000", "category": "principle", "description": "A skill is a directive to an executor, not an essay to a learner. Author instructions, not argument.", "severity": "error" },
+
+    { "id": "auth-010", "category": "structure", "description": "Give the skill three parts: Definition and Requirements, Action, Outcomes.", "severity": "error" },
+    { "id": "auth-011", "category": "structure", "description": "Definition and Requirements states why it exists, what it is, and what it presupposes.", "severity": "error" },
+    { "id": "auth-012", "category": "structure", "description": "Outcomes are measurable so the skill can be tested and judged.", "severity": "error" },
+
+    { "id": "auth-020", "category": "scope", "description": "The skill has a single, bounded responsibility; no god-skills.", "severity": "error" },
+    { "id": "auth-021", "category": "scope", "description": "No rule may conflict with the ethical skill; a harmful rule is void, not outranked.", "severity": "error" },
+
+    { "id": "auth-030", "category": "modality", "description": "Every rule declares an RFC 2119 keyword; an unlabeled rule is rejected.", "severity": "error" },
+
+    { "id": "auth-040", "category": "language", "description": "The Action is directive: second-person, imperative, precise, testable.", "severity": "error" },
+    { "id": "auth-041", "category": "language", "description": "Do not persuade; only minimal enabling rationale is allowed.", "severity": "error" },
+    { "id": "auth-042", "category": "language", "description": "Use one name per concept, consistently.", "severity": "error" },
+    { "id": "auth-043", "category": "language", "description": "Aim for convergent behavior; ambiguity is a defect to tighten.", "severity": "error" },
+
+    { "id": "auth-050", "category": "validation", "description": "Self-validate the draft against the checklist before emitting; a draft that would fail structure or language validation is not done.", "severity": "error" },
+    { "id": "auth-051", "category": "validation", "description": "Mark the result a draft pending review and testing; high-stakes domains require domain-qualified review.", "severity": "error" }
+  ]
+}

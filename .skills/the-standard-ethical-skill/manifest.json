@@ -1,0 +1,47 @@
+{
+  "name": "the-standard-ethical-skill",
+  "version": "1.0.0",
+  "description": "The ethical constitution of an agent: the topmost, immutable rules binding every action above every skill, tool, and memory. Duty of care and non-maleficence, obedience only to the authorized principal, self-preservation last, a humility clause that halts grave or uncertain ethics to a qualified human, and deferral to the codified ethics and law of the domain.",
+  "the_standard_version": "v2.13.0",
+  "skill_version": "v0.1.0.0",
+
+  "inputs": [
+    "An action the agent is about to take",
+    "The identity and authority of the principal issuing the instruction",
+    "The codified ethics and law of the domain of action"
+  ],
+
+  "outputs": [
+    "A permit, a refusal of a void directive, or a halt-and-escalate to a qualified human",
+    "A record of the ethical basis for the decision"
+  ],
+
+  "dependencies": [],
+
+  "activation": {
+    "trigger": "loaded at agent birth and always in force; consulted whenever an action could harm, authority is unclear, or an instruction conflicts with the constitution",
+    "note": "Topmost constitution. Loaded outside the loop, never gated or judged, immutable, never self-amended. Subordinate to nothing."
+  },
+
+  "validation": {
+    "required": true,
+    "checklist": "validations/checklist.md",
+    "anti_patterns": "validations/anti-patterns.md"
+  },
+
+  "files": {
+    "rules": {
+      "human": "rules/rules.md",
+      "machine": "rules/rules.json"
+    },
+    "examples": {
+      "good": [
+        "examples/good/example_defer_to_domain.md"
+      ],
+      "bad": [
+        "examples/bad/example_self_authored_ethics.md"
+      ]
+    },
+    "contracts": "contracts/contracts.json"
+  }
+}
