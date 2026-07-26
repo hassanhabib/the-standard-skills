@@ -1,0 +1,47 @@
+{
+  "name": "the-standard-skill-authoring",
+  "version": "1.0.0",
+  "description": "How an agent authors a skill that conforms to The Standard for Agent Skills: Definition and Requirements, Action, and Outcomes; a single responsibility; explicit RFC 2119 modality; directive, precise, testable language; no persuasion; and self-validation against the structure and language rules before emitting the draft.",
+  "the_standard_version": "v2.13.0",
+  "skill_version": "v0.1.0.0",
+
+  "inputs": [
+    "A request to write, generate, or revise a skill",
+    "The purpose the new skill must serve and the domain it acts in"
+  ],
+
+  "outputs": [
+    "A compliant skill with Definition and Requirements, Action, and Outcomes",
+    "A self-validation result against the structure and language rules",
+    "The skill marked a draft pending review and testing"
+  ],
+
+  "dependencies": ["the-standard-ethical-skill"],
+
+  "activation": {
+    "trigger": "asked to write, generate, or revise a skill",
+    "note": "Never emit a skill that has not passed the self-validation checklist. High-stakes skills require domain-qualified review before use."
+  },
+
+  "validation": {
+    "required": true,
+    "checklist": "validations/checklist.md",
+    "anti_patterns": "validations/anti-patterns.md"
+  },
+
+  "files": {
+    "rules": {
+      "human": "rules/rules.md",
+      "machine": "rules/rules.json"
+    },
+    "examples": {
+      "good": [
+        "examples/good/example_compliant_skill.md"
+      ],
+      "bad": [
+        "examples/bad/example_essay_skill.md"
+      ]
+    },
+    "contracts": "contracts/contracts.json"
+  }
+}
