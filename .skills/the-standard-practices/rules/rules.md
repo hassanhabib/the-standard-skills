@@ -45,8 +45,8 @@
 ## TDD COMMIT DISCIPLINE
 
 **prac-030** [ERROR] Every TDD commit follows FAIL/PASS discipline.
-**prac-031** [ERROR] FAIL commit prefix: test is written and verified to fail. Commit message: `[FAIL]: ...`
-**prac-032** [ERROR] PASS commit prefix: implementation written, all tests passing. Commit message: `[PASS]: ...`
+**prac-031** [ERROR] FAIL commit: test is written and verified to fail. Commit message: `[TestName] -> FAIL`, e.g. `ShouldAddStudentAsync -> FAIL`
+**prac-032** [ERROR] PASS commit: implementation written, all tests passing. Commit message: `[TestName] -> PASS`, e.g. `ShouldAddStudentAsync -> PASS`. The PASS commit names the same test as its FAIL commit. No `[FAIL]:` / `[PASS]:` prefixes.
 **prac-033** [ERROR] Never commit a FAIL without running the test and confirming it shows red.
 **prac-034** [ERROR] Never commit a PASS without running the full relevant suite and confirming all green.
 **prac-035** [ERROR] FAIL and PASS commits must be atomic — one test per FAIL, one implementation unit per PASS.

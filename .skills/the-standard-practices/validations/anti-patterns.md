@@ -30,7 +30,7 @@ users/cjdutoit/PATCH-student-null-check
 
 **Example:**
 ```
-git commit -m "[FAIL]: ShouldAddStudentAsync"
+git commit -m "ShouldAddStudentAsync -> FAIL"
 # Engineer never ran the test — it may have a typo, compile error, or even pass immediately
 ```
 
@@ -46,7 +46,7 @@ git commit -m "[FAIL]: ShouldAddStudentAsync"
 
 **Example:**
 ```
-[FAIL]: ShouldAddStudentAsync + ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync
+ShouldAddStudentAsync + ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync -> FAIL
 ```
 
 **Why harmful:** Atomic commits enable bisecting. If something breaks, you need to find exactly which test or implementation caused it. A bundled FAIL commit obscures the cause and makes `git bisect` and `git revert` unpredictable.

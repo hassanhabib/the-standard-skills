@@ -1,16 +1,16 @@
 # Bad Example: Commit Message Violations
 
-## Violation 1 — No FAIL/PASS prefix (prac-030, prac-031, prac-032)
+## Violation 1 — No FAIL/PASS marker (prac-030, prac-031, prac-032)
 ```
-# BAD: No discipline prefix
+# BAD: No discipline marker
 git commit -m "add student null check test"
 git commit -m "implement null student validation"
 ```
 
 **Fix:**
 ```
-[FAIL]: ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync
-[PASS]: AddStudentAsync — null student validation
+ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync -> FAIL
+ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync -> PASS
 ```
 
 ---
@@ -18,7 +18,7 @@ git commit -m "implement null student validation"
 ## Violation 2 — FAIL commit without verified failure (prac-033)
 ```
 # BAD: Developer wrote test and committed without running it
-[FAIL]: ShouldAddStudentAsync
+ShouldAddStudentAsync -> FAIL
 ```
 *...but the test was never run. It might be broken, have a typo, or pass immediately.*
 
@@ -28,8 +28,8 @@ git commit -m "implement null student validation"
 
 ## Violation 3 — PASS commit with failing tests (prac-034)
 ```
-# BAD: Committed [PASS] but other tests in the suite are failing
-[PASS]: AddStudentAsync — invalid student fields validation
+# BAD: Committed a PASS but other tests in the suite are failing
+ShouldThrowValidationExceptionOnAddIfStudentIsInvalidAndLogItAsync -> PASS
 ```
 *Other tests broke due to the new validation logic, but the developer didn't run the full suite.*
 
@@ -40,21 +40,36 @@ git commit -m "implement null student validation"
 ## Violation 4 — Multiple tests in one FAIL commit (prac-035)
 ```
 # BAD: Two tests committed in one FAIL commit
-[FAIL]: ShouldAddStudentAsync + ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync
+ShouldAddStudentAsync + ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync -> FAIL
 ```
 
 **Fix:** One test per FAIL commit:
 ```
-[FAIL]: ShouldAddStudentAsync
+ShouldAddStudentAsync -> FAIL
 ```
 Then after PASS:
 ```
-[FAIL]: ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync
+ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync -> FAIL
 ```
 
 ---
 
-## Violation 5 — Vague commit messages
+## Violation 5 — Bracket prefixes instead of the test name (prac-031, prac-032)
+```
+# BAD: Bracket prefixes, and a PASS that describes the code instead of naming the test
+[FAIL]: ShouldAddStudentAsync
+[PASS]: AddStudentAsync — happy path implementation
+```
+
+**Fix:** Name the test, then the result:
+```
+ShouldAddStudentAsync -> FAIL
+ShouldAddStudentAsync -> PASS
+```
+
+---
+
+## Violation 6 — Vague commit messages
 ```
 # BAD: No context, not machine-readable
 git commit -m "fix"
@@ -62,11 +77,11 @@ git commit -m "working on student service"
 git commit -m "WIP"
 ```
 
-**Fix:** Commit messages must be descriptive and, for TDD work, use FAIL/PASS format.
+**Fix:** Commit messages must be descriptive and, for TDD work, use the `[TestName] -> FAIL` / `[TestName] -> PASS` format.
 
 ---
 
-## Violation 6 — Secrets in a commit (prac-003)
+## Violation 7 — Secrets in a commit (prac-003)
 ```
 # BAD: Committed appsettings.json with real connection string
 appsettings.json: "ConnectionStrings": { "Default": "Server=prod.db;Password=real_password" }
