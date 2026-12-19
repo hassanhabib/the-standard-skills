@@ -1,8 +1,8 @@
 # Bad Example: Commit Message Violations
 
-## Violation 1 — No FAIL/PASS outcome (prac-030, prac-031, prac-032)
+## Violation 1 — No FAIL/PASS marker (prac-030, prac-031, prac-032)
 ```
-# BAD: No test name, no outcome
+# BAD: No discipline marker
 git commit -m "add student null check test"
 git commit -m "implement null student validation"
 ```
@@ -28,7 +28,7 @@ ShouldAddStudentAsync -> FAIL
 
 ## Violation 3 — PASS commit with failing tests (prac-034)
 ```
-# BAD: Committed PASS but other tests in the suite are failing
+# BAD: Committed a PASS but other tests in the suite are failing
 ShouldThrowValidationExceptionOnAddIfStudentIsInvalidAndLogItAsync -> PASS
 ```
 *Other tests broke due to the new validation logic, but the developer didn't run the full suite.*
@@ -54,7 +54,22 @@ ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync -> FAIL
 
 ---
 
-## Violation 5 — Vague commit messages
+## Violation 5 — Bracket prefixes instead of the test name (prac-031, prac-032)
+```
+# BAD: Bracket prefixes, and a PASS that describes the code instead of naming the test
+[FAIL]: ShouldAddStudentAsync
+[PASS]: AddStudentAsync — happy path implementation
+```
+
+**Fix:** Name the test, then the result:
+```
+ShouldAddStudentAsync -> FAIL
+ShouldAddStudentAsync -> PASS
+```
+
+---
+
+## Violation 6 — Vague commit messages
 ```
 # BAD: No context, not machine-readable
 git commit -m "fix"
@@ -66,7 +81,7 @@ git commit -m "WIP"
 
 ---
 
-## Violation 6 — Secrets in a commit (prac-003)
+## Violation 7 — Secrets in a commit (prac-003)
 ```
 # BAD: Committed appsettings.json with real connection string
 appsettings.json: "ConnectionStrings": { "Default": "Server=prod.db;Password=real_password" }

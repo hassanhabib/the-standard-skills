@@ -10,8 +10,11 @@
   },
 
   "commit_discipline": {
-    "tdd_fail_commit": "[TestName] -> FAIL",
-    "tdd_pass_commit": "[TestName] -> PASS",
+    "tdd_fail_format": "[TestName] -> FAIL",
+    "tdd_fail_example": "ShouldAddStudentAsync -> FAIL",
+    "tdd_pass_format": "[TestName] -> PASS",
+    "tdd_pass_example": "ShouldAddStudentAsync -> PASS",
+    "tdd_pass_names": "the same test as the FAIL commit before it",
     "fail_requires": "test running and verified red by test runner",
     "pass_requires": "all relevant tests running and verified green",
     "atomicity": "one test per FAIL commit, one implementation unit per PASS commit",

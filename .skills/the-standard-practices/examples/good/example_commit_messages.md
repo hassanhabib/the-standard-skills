@@ -3,12 +3,11 @@
 ## Pattern for TDD Commits
 
 ```
-[TestName] -> FAIL
-[TestName] -> PASS
+[Test method name] -> FAIL
+[Test method name] -> PASS
 ```
 
-The FAIL commit holds the test, written and verified red. The PASS commit holds the
-implementation that turns that same test green, and is named after the same test.
+Both commits of a pair name the same test. Never use `[FAIL]:` / `[PASS]:` prefixes.
 
 ---
 
@@ -74,7 +73,7 @@ ShouldThrowDependencyValidationExceptionOnAddIfBadRequestErrorOccursAndLogItAsyn
 PATCH: Fix null reference in student name formatter
 ```
 
-No FAIL/PASS suffix for non-TDD patches.
+No FAIL/PASS suffix needed for non-TDD patches.
 
 ---
 
@@ -92,4 +91,3 @@ INFRA: Initial project setup — solution, projects, CI pipeline
 - Every `-> PASS` commit must be preceded by running the FULL suite and seeing GREEN.
 - Never combine multiple tests in one FAIL commit.
 - Never combine multiple implementation units in one PASS commit.
-- Never write `[FAIL]:` or `[PASS]:` as a prefix. The test name leads, the outcome follows.
