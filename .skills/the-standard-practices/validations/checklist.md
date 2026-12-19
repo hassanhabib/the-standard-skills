@@ -18,8 +18,8 @@ Run this checklist when reviewing a PR, creating a branch, or making commits.
 ## TDD COMMIT DISCIPLINE
 
 - [ ] **prac-030** TDD commits use FAIL/PASS pattern.
-- [ ] **prac-031** Each `[FAIL]` commit contains exactly one failing test.
-- [ ] **prac-032** Each `[PASS]` commit contains exactly one implementation unit.
+- [ ] **prac-031** Each `-> FAIL` commit is named after exactly one failing test.
+- [ ] **prac-032** Each `-> PASS` commit is named after that same test and contains exactly one implementation unit.
 - [ ] **prac-033** FAIL commits were preceded by a verified red test run.
 - [ ] **prac-034** PASS commits were preceded by a verified green full suite run.
 - [ ] **prac-035** No FAIL commit contains multiple tests. No PASS commit contains multiple unrelated implementation units.

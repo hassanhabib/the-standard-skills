@@ -3,9 +3,12 @@
 ## Pattern for TDD Commits
 
 ```
-[FAIL]: [Test method name]
-[PASS]: [Implementation description]
+[TestName] -> FAIL
+[TestName] -> PASS
 ```
+
+The FAIL commit holds the test, written and verified red. The PASS commit holds the
+implementation that turns that same test green, and is named after the same test.
 
 ---
 
@@ -14,12 +17,12 @@
 ### Step 0: Happy path
 
 ```
-[FAIL]: ShouldAddStudentAsync
+ShouldAddStudentAsync -> FAIL
 ```
 *Test is written, run, verified to fail (no implementation yet). Committed.*
 
 ```
-[PASS]: AddStudentAsync — happy path implementation
+ShouldAddStudentAsync -> PASS
 ```
 *Minimum implementation to pass `ShouldAddStudentAsync`. All tests pass. Committed.*
 
@@ -28,12 +31,12 @@
 ### Step 1: Null validation
 
 ```
-[FAIL]: ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync
+ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync -> FAIL
 ```
 *Null check test written and verified to fail. Committed.*
 
 ```
-[PASS]: AddStudentAsync — null student validation
+ShouldThrowValidationExceptionOnAddIfStudentIsNullAndLogItAsync -> PASS
 ```
 *`ValidateStudentIsNotNull` added. Test passes. All tests pass. Committed.*
 
@@ -42,12 +45,12 @@
 ### Step 2: Invalid fields validation
 
 ```
-[FAIL]: ShouldThrowValidationExceptionOnAddIfStudentIsInvalidAndLogItAsync
+ShouldThrowValidationExceptionOnAddIfStudentIsInvalidAndLogItAsync -> FAIL
 ```
 *Invalid fields test written for Id, Name, CreatedDate, UpdatedDate. Verified to fail. Committed.*
 
 ```
-[PASS]: AddStudentAsync — invalid student fields validation
+ShouldThrowValidationExceptionOnAddIfStudentIsInvalidAndLogItAsync -> PASS
 ```
 *Continuous validation for all fields added. All tests pass. Committed.*
 
@@ -56,11 +59,11 @@
 ### Step 3: Dependency validation (BadRequest)
 
 ```
-[FAIL]: ShouldThrowDependencyValidationExceptionOnAddIfBadRequestErrorOccursAndLogItAsync
+ShouldThrowDependencyValidationExceptionOnAddIfBadRequestErrorOccursAndLogItAsync -> FAIL
 ```
 
 ```
-[PASS]: AddStudentAsync — BadRequest dependency validation exception handling
+ShouldThrowDependencyValidationExceptionOnAddIfBadRequestErrorOccursAndLogItAsync -> PASS
 ```
 
 ---
@@ -71,7 +74,7 @@
 PATCH: Fix null reference in student name formatter
 ```
 
-No FAIL/PASS prefix needed for non-TDD patches.
+No FAIL/PASS suffix for non-TDD patches.
 
 ---
 
@@ -85,7 +88,8 @@ INFRA: Initial project setup — solution, projects, CI pipeline
 
 ## Rules Reminder
 
-- Every `[FAIL]` commit must be preceded by running the test and seeing RED.
-- Every `[PASS]` commit must be preceded by running the FULL suite and seeing GREEN.
+- Every `-> FAIL` commit must be preceded by running the test and seeing RED.
+- Every `-> PASS` commit must be preceded by running the FULL suite and seeing GREEN.
 - Never combine multiple tests in one FAIL commit.
 - Never combine multiple implementation units in one PASS commit.
+- Never write `[FAIL]:` or `[PASS]:` as a prefix. The test name leads, the outcome follows.
