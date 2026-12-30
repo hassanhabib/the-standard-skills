@@ -1,0 +1,55 @@
+{
+  "name": "the-standard-project-management",
+  "version": "1.0.0",
+  "description": "Breaks a software project down into milestones, features, feedbacks, KTLO, platforms, stories and tasks the way The Standard Team defines it, names every item, and keeps every task in one of four statuses.",
+  "the_standard_version": "v2.13.0",
+  "skill_version": "v0.1.0.0",
+
+  "inputs": [
+    "The overall purpose of a project and its scenarios",
+    "A request to plan a project, a milestone or a feature",
+    "A request to write requirements, stories or tasks",
+    "A defect, an improvement or maintenance work to triage",
+    "A request to update or report task statuses"
+  ],
+
+  "outputs": [
+    "A breakdown tree of the project",
+    "Named items with exactly one parent each",
+    "Task statuses",
+    "A list of open questions and assumptions"
+  ],
+
+  "dependencies": ["the-standard-ethical-skill", "the-standard-practices"],
+
+  "activation": {
+    "trigger": "planning a project, writing requirements, features, stories or tasks, filling a backlog or board, triaging defects, improvements or maintenance, updating task statuses",
+    "note": "Draft pending review and testing. Never deliver a breakdown that has not passed the checklist."
+  },
+
+  "validation": {
+    "required": true,
+    "checklist": "validations/checklist.md",
+    "anti_patterns": "validations/anti-patterns.md"
+  },
+
+  "files": {
+    "rules": {
+      "human": "rules/rules.md",
+      "machine": "rules/rules.json"
+    },
+    "examples": {
+      "good": [
+        "examples/good/example_breakdown.md",
+        "examples/good/example_statuses.md"
+      ],
+      "bad": [
+        "examples/bad/example_bad_breakdown.md"
+      ]
+    },
+    "templates": [
+      "templates/breakdown_template.md"
+    ],
+    "contracts": "contracts/contracts.json"
+  }
+}

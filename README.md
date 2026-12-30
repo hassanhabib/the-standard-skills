@@ -33,7 +33,7 @@ The Standard is **all-in or all-out.** It cannot be partially adopted. Every pri
 
 ## Skills Overview
 
-This repository contains **six interconnected skills** that together cover the complete engineering lifecycle. `the-standard-core` governs all others — establishing the theoretical foundation that every other skill builds upon.
+This repository contains **seven interconnected skills** that together cover the complete engineering lifecycle. `the-standard-core` governs all others — establishing the theoretical foundation that every other skill builds upon.
 
 ```
 the-standard-core
@@ -41,6 +41,7 @@ the-standard-core
     ├── the-standard-code-csharp
     ├── the-standard-testing
     ├── the-standard-practices
+    ├── the-standard-project-management
     └── the-standard-comprehension-gate
 ```
 
@@ -220,6 +221,30 @@ users/[username]/[CATEGORY]-[entity]-[action]
 │   └── Orchestrations/
 └── Controllers/
 ```
+
+---
+
+### `the-standard-project-management`
+
+Governs how a project is broken down until every piece of work is a task one engineer can
+pick up, and how those tasks move. It follows section 1.2 of
+[The Standard Team](https://github.com/hassanhabib/The-Standard-Team).
+
+**The Three Lanes Under Every Milestone:**
+
+| Lane | What it holds |
+|---|---|
+| **FEATURE** | A capability that does not exist yet |
+| **FEEDBACK** | Defects and small improvements to what is already built |
+| **KTLO** | Keep The Lights On: maintaining the system without changing what it does |
+
+**Under Every Feature:** `REQUIREMENTS` · `ARCHITECTURE` · `DESIGN UI/UX` · one item per platform · `AUTOMATION`
+
+**Under Every Feedback:** one item per platform with its fix, and one `AUTOMATION` item that covers all of them
+
+**Under Every KTLO:** one item per platform, each with a fix and a verification
+
+**Statuses:** `TO DO` · `IN PROGRESS` · `BLOCKED` · `DONE`
 
 ---
 

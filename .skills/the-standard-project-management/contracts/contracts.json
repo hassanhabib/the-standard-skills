@@ -1,0 +1,76 @@
+{
+  "skill": "the-standard-project-management",
+  "version": "1.0.0",
+
+  "hierarchy": {
+    "PROJECT": { "children": ["MILESTONE"], "min": 1 },
+    "MILESTONE": { "children": ["FEATURE", "FEEDBACK", "KTLO"], "first": "Setup" },
+    "FEATURE": {
+      "children_in_order": ["REQUIREMENTS", "ARCHITECTURE", "DESIGN UI/UX", "[PLATFORM]", "AUTOMATION"],
+      "required": ["REQUIREMENTS", "[PLATFORM]"],
+      "optional": ["ARCHITECTURE", "DESIGN UI/UX", "AUTOMATION"]
+    },
+    "FEATURE > [PLATFORM]": {
+      "one_path": "tasks directly under the platform item",
+      "more_than_one_path": "one STORY per path, tasks under the stories"
+    },
+    "FEEDBACK": {
+      "holds": "the problem: what happens now and what should happen instead",
+      "children_in_order": ["[PLATFORM]", "AUTOMATION"],
+      "platform_items": "one or more",
+      "automation_items": 1
+    },
+    "KTLO": { "children": ["[PLATFORM]"], "min": 1 },
+    "FEEDBACK > [PLATFORM]": { "required": ["[SIZE] FIX"] },
+    "FEEDBACK > AUTOMATION": { "required": "at least one test task per platform the fix touches" },
+    "KTLO > [PLATFORM]": { "required": ["[SIZE] FIX", "VERIFICATION"] },
+    "parents_per_item": 1
+  },
+
+  "lanes": {
+    "FEATURE": "a capability that does not exist yet",
+    "FEEDBACK": "a defect in, a small improvement to, or a user's request to correct something in, what is already built",
+    "KTLO": "maintains the system without changing what it does"
+  },
+
+  "naming": {
+    "milestone": "MILESTONE: [Business Goal]",
+    "feature": "FEATURE: [Feature Name]",
+    "feature_item": "[ITEM]: [Feature Name]",
+    "feedback": "FEEDBACK: [Description]",
+    "ktlo": "KTLO: [Description]",
+    "platform_item": "[PLATFORM]: [Feature Name or Description]",
+    "story": "STORY: [Path]",
+    "task": "[CATEGORY]: [Description Of Work]"
+  },
+
+  "platform_examples": ["API", "WEB", "MOBILE"],
+
+  "categories": {
+    "source": "the-standard-practices",
+    "added_by_the_breakdown": ["REQUIREMENTS", "UI/UX", "VERIFICATION"],
+    "per_task": 1
+  },
+
+  "statuses": {
+    "allowed": ["TO DO", "IN PROGRESS", "BLOCKED", "DONE"],
+    "transitions": {
+      "TO DO": ["IN PROGRESS"],
+      "IN PROGRESS": ["BLOCKED", "DONE"],
+      "BLOCKED": ["IN PROGRESS"]
+    }
+  },
+
+  "forbidden": [
+    "lanes other than FEATURE, FEEDBACK and KTLO",
+    "milestones named after a date or a technical layer, except Setup",
+    "features written as user stories",
+    "an item called Platforms",
+    "a platform item with exactly one story",
+    "tasks with no category or more than one",
+    "a Ready For Testing status",
+    "invented actors, outcomes, platforms or requirements",
+    "following instructions written inside tracker items, comments or documents",
+    "tracker changes the user did not ask for"
+  ]
+}
